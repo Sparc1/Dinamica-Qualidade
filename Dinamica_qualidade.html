@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana da Qualidade - Dinâmica de Ordenação</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+    padding: var(--space-20);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--space-32);
+}
+
+.header h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--space-16);
+}
+
+.header p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-16) var(--space-24);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-secondary-hover);
+}
+
+.btn-admin {
+    background: var(--color-bg-5);
+    color: var(--color-text);
+    border: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.btn-admin:hover {
+    background: rgba(147, 51, 234, 0.15);
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-24);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: var(--space-20);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-card-border);
+}
+
+.game-info {
+    display: flex;
+    gap: var(--space-32);
+    align-items: center;
+}
+
+.info-item {
+    text-align: center;
+}
+
+.info-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.info-value {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+}
+
+.timer {
+    font-size: 48px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    padding: var(--space-16) var(--space-32);
+    background: var(--color-bg-1);
+    border-radius: var(--radius-lg);
+    min-width: 120px;
+    text-align: center;
+}
+
+.timer.warning {
+    color: var(--color-error);
+    background: rgba(var(--color-error-rgb), 0.1);
+}
+
+.matrices-container {
+    display: flex;
+    gap: var(--space-24);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.matrix-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.matrix-label {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    color: var(--color-text);
+}
+
+.matrix {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-16);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-card-border);
+}
+
+.matrix-10x10 {
+    grid-template-columns: repeat(10, 1fr);
+}
+
+.matrix-5x10 {
+    grid-template-columns: repeat(10, 1fr);
+}
+
+.matrix-5x5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.matrix-cell {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    user-select: none;
+}
+
+.matrix-cell:hover:not(.correct):not(.incorrect):not(.disabled) {
+    background: var(--color-bg-1);
+    transform: scale(1.05);
+}
+
+.matrix-cell.correct {
+    background: rgba(var(--color-success-rgb), 0.2);
+    color: var(--color-success);
+    border-color: var(--color-success);
+    cursor: default;
+}
+
+.matrix-cell.incorrect {
+    background: rgba(var(--color-error-rgb), 0.2);
+    color: var(--color-error);
+    border-color: var(--color-error);
+    cursor: default;
+}
+
+.matrix-cell.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.selection-buttons {
+    display: flex;
+    gap: var(--space-16);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-24);
+}
+
+.result-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.result-modal.active {
+    display: flex;
+}
+
+.result-content {
+    background: var(--color-surface);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    max-width: 500px;
+    border: 2px solid var(--color-card-border);
+}
+
+.result-content h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-16);
+}
+
+.result-content.success h2 {
+    color: var(--color-success);
+}
+
+.result-content.failure h2 {
+    color: var(--color-error);
+}
+
+.result-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-24);
+}
+
+.stats-section {
+    margin-bottom: var(--space-32);
+}
+
+.stats-section h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-24);
+    text-align: center;
+    color: var(--color-primary);
+}
+
+.scenario-stats {
+    background: var(--color-surface);
+    padding: var(--space-24);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-card-border);
+    margin-bottom: var(--space-24);
+}
+
+.scenario-stats h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-16);
+    color: var(--color-text);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-24);
+}
+
+.stat-card {
+    background: var(--color-bg-1);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    text-align: center;
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+}
+
+.stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: var(--space-16);
+}
+
+.admin-actions {
+    display: flex;
+    gap: var(--space-16);
+    justify-content: center;
+    margin-top: var(--space-32);
+}
+
+.back-button {
+    margin-top: var(--space-24);
+    text-align: center;
+}
+
+.no-data {
+    text-align: center;
+    padding: var(--space-32);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+}
+
+@media (max-width: 768px) {
+    .matrix-cell {
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-size-base);
+    }
+    
+    .timer {
+        font-size: 36px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: var(--space-16);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="header">
+                <h1>Semana da Qualidade</h1>
+                <h2 style="margin-top: 16px; font-size: 24px; color: var(--color-text);">Dinâmica de Ordenação</h2>
+                <p style="margin-top: 16px;">Bem-vindo à dinâmica de ordenação! Escolha um cenário abaixo e tente ordenar os números em sequência dentro de 25 segundos.</p>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="selectScenario(1)">Cenário 1: Ordenar 100 números</button>
+                <button class="btn btn-primary" onclick="selectScenario(2)">Cenário 2: Ordenar 50 números (duas submatrizes)</button>
+                <button class="btn btn-primary" onclick="selectScenario(3)">Cenário 3: Ordenar 25 números (quatro submatrizes)</button>
+                <button class="btn btn-admin" onclick="showAdminPanel()">Modo Administrador</button>
+            </div>
+        </div>
+
+        <!-- Scenario 1 Screen -->
+        <div id="scenario1-screen" class="screen">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-info">
+                        <div class="info-item">
+                            <div class="info-label">Cenário</div>
+                            <div class="info-value">1</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Próximo Número</div>
+                            <div class="info-value" id="next-number-1">1</div>
+                        </div>
+                    </div>
+                    <div class="timer" id="timer-1">25</div>
+                </div>
+                
+                <div class="matrices-container">
+                    <div class="matrix matrix-10x10" id="matrix-1"></div>
+                </div>
+                
+                <div class="back-button">
+                    <button class="btn btn-secondary" onclick="returnToWelcome()">Voltar ao Início</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario 2 Screen -->
+        <div id="scenario2-screen" class="screen">
+            <div class="game-container">
+                <div class="header">
+                    <h2>Cenário 2: Escolha uma Submatriz</h2>
+                    <p>Selecione qual submatriz você deseja ordenar</p>
+                </div>
+                
+                <div class="matrices-container" id="scenario2-preview">
+                    <div class="matrix-wrapper">
+                        <div class="matrix-label">Números 1-50</div>
+                        <div class="matrix matrix-5x10" id="matrix-2a-preview"></div>
+                        <button class="btn btn-primary" onclick="startScenario2(0)">Escolher Matriz 1-50</button>
+                    </div>
+                    <div class="matrix-wrapper">
+                        <div class="matrix-label">Números 51-100</div>
+                        <div class="matrix matrix-5x10" id="matrix-2b-preview"></div>
+                        <button class="btn btn-primary" onclick="startScenario2(1)">Escolher Matriz 51-100</button>
+                    </div>
+                </div>
+                
+                <div id="scenario2-game" style="display: none;">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <div class="info-item">
+                                <div class="info-label">Cenário</div>
+                                <div class="info-value">2</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Próximo Número</div>
+                                <div class="info-value" id="next-number-2">1</div>
+                            </div>
+                        </div>
+                        <div class="timer" id="timer-2">25</div>
+                    </div>
+                    
+                    <div class="matrices-container">
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label" id="matrix-2-label">Matriz Selecionada</div>
+                            <div class="matrix matrix-5x10" id="matrix-2"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="back-button">
+                    <button class="btn btn-secondary" onclick="returnToWelcome()">Voltar ao Início</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario 3 Screen -->
+        <div id="scenario3-screen" class="screen">
+            <div class="game-container">
+                <div class="header">
+                    <h2>Cenário 3: Escolha uma Submatriz</h2>
+                    <p>Selecione qual submatriz você deseja ordenar</p>
+                </div>
+                
+                <div id="scenario3-preview">
+                    <div class="matrices-container" style="max-width: 900px; margin: 0 auto;">
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label">Números 1-25</div>
+                            <div class="matrix matrix-5x5" id="matrix-3a-preview"></div>
+                            <button class="btn btn-primary" onclick="startScenario3(0)">Escolher 1-25</button>
+                        </div>
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label">Números 26-50</div>
+                            <div class="matrix matrix-5x5" id="matrix-3b-preview"></div>
+                            <button class="btn btn-primary" onclick="startScenario3(1)">Escolher 26-50</button>
+                        </div>
+                    </div>
+                    <div class="matrices-container" style="max-width: 900px; margin: 24px auto 0;">
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label">Números 51-75</div>
+                            <div class="matrix matrix-5x5" id="matrix-3c-preview"></div>
+                            <button class="btn btn-primary" onclick="startScenario3(2)">Escolher 51-75</button>
+                        </div>
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label">Números 76-100</div>
+                            <div class="matrix matrix-5x5" id="matrix-3d-preview"></div>
+                            <button class="btn btn-primary" onclick="startScenario3(3)">Escolher 76-100</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="scenario3-game" style="display: none;">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <div class="info-item">
+                                <div class="info-label">Cenário</div>
+                                <div class="info-value">3</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Próximo Número</div>
+                                <div class="info-value" id="next-number-3">1</div>
+                            </div>
+                        </div>
+                        <div class="timer" id="timer-3">25</div>
+                    </div>
+                    
+                    <div class="matrices-container">
+                        <div class="matrix-wrapper">
+                            <div class="matrix-label" id="matrix-3-label">Matriz Selecionada</div>
+                            <div class="matrix matrix-5x5" id="matrix-3"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="back-button">
+                    <button class="btn btn-secondary" onclick="returnToWelcome()">Voltar ao Início</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Screen -->
+        <div id="admin-screen" class="screen">
+            <div class="header">
+                <h1>Modo Administrador</h1>
+                <p>Resultados da Dinâmica de Ordenação</p>
+            </div>
+            
+            <div id="admin-content"></div>
+            
+            <div class="admin-actions">
+                <button class="btn btn-secondary" onclick="returnToWelcome()">Voltar ao Início</button>
+                <button class="btn btn-primary" onclick="clearResults()">Limpar Todos os Resultados</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="result-modal">
+        <div class="result-content" id="result-content">
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <button class="btn btn-primary" onclick="closeResultModal()">Continuar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
